@@ -2,37 +2,30 @@
 
 namespace App\Livewire\Forms;
 
-use App\Models\CashTransaction;
-use Livewire\Attributes\Validate;
+use App\Models\SchoolMajor;
 use Livewire\Form;
 
-class StoreCashTransactionForm extends Form
+class StoreSchoolMajorForm extends Form
 {
-    // Pastikan semua variabel ini ADA:
-    public $student_ids = []; // Untuk menampung ID siswa (array)
-    
-    #[Validate('required|numeric|min:0')]
-    public $amount = 0; // <--- INI WAJIB ADA (Tagihan)
+    public string $name = '';
+    public string $abbreviation = '';
 
-    #[Validate('required|date')]
-    public $date_paid;
+    protected function rules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'abbreviation' => 'required|string|max:10',
+        ];
+    }
 
-    public $note;
-
-    public function store()
+    public function store(): void
     {
         $this->validate();
 
-        // Loop karena student_ids bentuknya array (meski isinya cuma 1)
-        foreach ($this->student_ids as $studentId) {
-            CashTransaction::create([
-                'student_id' => $studentId,
-                'amount' => $this->amount,
-                'date_paid' => $this->date_paid,
-                'note' => $this->note,
-                'created_by' => auth()->id(), // Pastikan user login tersimpan
-            ]);
-        }
+        SchoolMajor::create([
+            'name' => $this->name,
+            'abbreviation' => $this->abbreviation,
+        ]);
 
         $this->reset();
     }

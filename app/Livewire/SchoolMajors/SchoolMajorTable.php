@@ -15,15 +15,12 @@ class SchoolMajorTable extends Component
     use WithPagination;
 
     public string $query = '';
-
     public int $limit = 5;
-
     public string $orderByColumn = 'name';
-
     public string $orderBy = 'asc';
 
     /**
-     * This method is automatically triggered whenever a property of the component is updated.
+     * Reset pagination ketika filter berubah
      */
     public function updated(): void
     {
@@ -31,11 +28,20 @@ class SchoolMajorTable extends Component
     }
 
     /**
-     * Render the view.
+     * LISTENER EVENT (WAJIB DIPISAH DARI RENDER)
+     * Event ini akan memaksa komponen re-render
      */
     #[On('school-major-created')]
     #[On('school-major-updated')]
     #[On('school-major-deleted')]
+    public function refreshTable(): void
+    {
+        // kosong saja sudah cukup
+    }
+
+    /**
+     * Render tabel
+     */
     public function render(): View
     {
         $schoolMajors = SchoolMajor::search($this->query)
@@ -48,7 +54,7 @@ class SchoolMajorTable extends Component
     }
 
     /**
-     * Reset the filter criteria to default values.
+     * Reset filter ke default
      */
     public function resetFilter(): void
     {
